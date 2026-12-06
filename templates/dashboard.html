@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clockedin - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <img src="{{ url_for('static', filename='misc/logo.jpeg') }}" alt="Clockedin Logo" class="nav-logo">
+            <a href="/home" class="nav-link">Home</a>
+            <a href="/dashboard" class="nav-link active">Dashboard</a>
+            <a href="/about" class="nav-link">About</a>
+        </div>
+
+        <div class="nav-right">
+            {% if role != 'sysadmin' %}
+                <a href="/profile" class="user-name">{{ first_name }}</a>
+            {% else %}
+                <span class="user-name">{{ first_name }}</span>
+            {% endif %}
+            <div class="menu-wrapper">
+                <button class="hamburger-btn" onclick="toggleMenu()">&#9776;</button>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    {% if role != 'sysadmin' %}
+                        <a href="/profile">Profile</a>
+                    {% endif %}
+                    <a href="/change-password">Change Password</a>
+                    <a href="/logout" class="logout-item">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% if msg %}
+            <div class="alert success">{{ msg }}</div>
+        {% endif %}
+        {% if error %}
+            <div class="alert error">{{ error }}</div>
+        {% endif %}
+
+        {% if role == 'sysadmin' %}
+            <div class="section-card">
+                <h2>Create New Employee Account</h2>
+                <form action="/admin/create-employee" method="POST" class="form-grid">
+                    <div>
+                        <label>First Name</label>
+                        <input type="text" name="first_name" required>
+                    </div>
+                    <div>
+                        <label>Last Name</label>
+                        <input type="text" name="last_name" required>
+                    </div>
+                    <div>
+                        <label>Role</label>
+                        <select name="role" required>
+                            <option value="employee">Employee</option>
+                            <option value="hr_officer">HR Officer</option>
+                            <option value="manager">Manager</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Daily Hours</label>
+                        <input type="number" name="daily_hours" value="8" min="1" max="16" required>
+                    </div>
+                    <div>
+                        <label>Manager ID (Optional)</label>
+                        <input type="number" name="manager_id" placeholder="e.g. 1">
+                    </div>
+                    <div>
+                        <label>Initial Password</label>
+                        <input type="password" name="password" value="pass123" required>
+                    </div>
+                    <div class="full-span">
+                        <button type="submit" class="btn btn-primary">Create Employee</button>
+                    </div>
+                </form>
+            </div>
+            <div class="section-card">
+                <h2>Manage Employees</h2>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Role</th>
+                                <th>Daily Hours</th>
+                                <th>Manager ID</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for eid, fname, lname, erole, dhours, mid in all_employees %}
+                                <tr>
+                                    <td>#{{ eid }}</td>
+                                    <td>{{ fname }} {{ lname }}</td>
+                                    <td>
+                                        <form action="/admin/update-role" method="POST" class="inline-form">
+                                            <input type="hidden" name="emp_id" value="{{ eid }}">
+                                            <select name="role">
+                                                <option value="employee" {% if erole == 'employee' %}selected{% endif %}>employee</option>
+                                                <option value="hr_officer" {% if erole == 'hr_officer' %}selected{% endif %}>hr_officer</option>
+                                                <option value="manager" {% if erole == 'manager' %}selected{% endif %}>manager</option>
+                                            </select>
+                                            <button type="submit" class="btn-sm btn-approve">Save</button>
+                                        </form>
+                                    </td>
+                                    <td>{{ dhours }} hrs</td>
+                                    <td>{{ mid if mid else 'None' }}</td>
+                                    <td>
+                                        <form action="/admin/delete-employee" method="POST" onsubmit="return confirm('Delete this employee and all their records?');">
+                                            <input type="hidden" name="emp_id" value="{{ eid }}">
+                                            <button type="submit" class="btn-sm btn-delete">Delete</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        {% else %}
+
+            {% if role == 'manager' %}
+                <div class="section-card">
+                    <h2>Team Leave Requests (Manager Review)</h2>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Employee</th>
+                                    <th>Leave Type</th>
+                                    <th>Dates</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if team_leaves %}
+                                    {% for req_id, fname, lname, l_name, s_date, e_date, reason, status in team_leaves %}
+                                        <tr>
+                                            <td>#{{ req_id }}</td>
+                                            <td>{{ fname }} {{ lname }}</td>
+                                            <td>{{ l_name }}</td>
+                                            <td>{{ s_date }} to {{ e_date }}</td>
+                                            <td>{{ reason }}</td>
+                                            <td><span class="badge {{ status|lower }}">{{ status }}</span></td>
+                                            <td class="action-cell">
+                                                {% if status == 'Pending' %}
+                                                    <form action="/leave/update" method="POST" class="inline-form">
+                                                        <input type="hidden" name="request_id" value="{{ req_id }}">
+                                                        <input type="hidden" name="status" value="Approved">
+                                                        <button type="submit" class="btn-sm btn-approve">Approve</button>
+                                                    </form>
+                                                    <form action="/leave/update" method="POST" class="inline-form">
+                                                        <input type="hidden" name="request_id" value="{{ req_id }}">
+                                                        <input type="hidden" name="status" value="Denied">
+                                                        <button type="submit" class="btn-sm btn-deny">Deny</button>
+                                                    </form>
+                                                {% else %}
+                                                    <span class="muted">Reviewed</span>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr><td colspan="7" class="empty-row">No team leave requests found.</td></tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            {% endif %}
+            {% if role == 'hr_officer' %}
+                <div class="section-card">
+                    <h2>Issue Attendance Warning (HR Officer)</h2>
+                    <form action="/hr/issue-warning" method="POST" class="form-grid">
+                        <div>
+                            <label>Select Employee</label>
+                            <select name="target_e_id" required>
+                                {% for eid, fname, lname, erole in all_employees %}
+                                    <option value="{{ eid }}">#{{ eid }} - {{ fname }} {{ lname }} ({{ erole }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div>
+                            <label>Warning Reason</label>
+                            <input type="text" name="reason" placeholder="e.g. Repeated late check-ins" required>
+                        </div>
+                        <div class="full-span">
+                            <button type="submit" class="btn btn-primary">Send Warning</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="section-card">
+                    <h2>All Employees Attendance Log</h2>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Role</th>
+                                    <th>Date</th>
+                                    <th>Check In</th>
+                                    <th>Check Out</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if all_attendance %}
+                                    {% for fname, lname, erole, adate, cin, cout in all_attendance %}
+                                        <tr>
+                                            <td>{{ fname }} {{ lname }}</td>
+                                            <td>{{ erole }}</td>
+                                            <td>{{ adate }}</td>
+                                            <td>{{ cin }}</td>
+                                            <td>{{ cout if cout else '--:--' }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr><td colspan="5" class="empty-row">No attendance logs available.</td></tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="section-card">
+                <h2>Submit a Leave Request</h2>
+                <form action="/leave/create" method="POST" class="form-grid">
+                    <div>
+                        <label>Leave Type</label>
+                        <select name="l_id" required>
+                            {% for lid, lname, llength in leave_types %}
+                                <option value="{{ lid }}">{{ lname }} (Max {{ llength }} days)</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label>Start Date</label>
+                        <input type="date" name="start_date" required>
+                    </div>
+                    <div>
+                        <label>End Date</label>
+                        <input type="date" name="end_date" required>
+                    </div>
+                    <div>
+                        <label>Reason</label>
+                        <input type="text" name="reason" placeholder="Enter reason for leave" required>
+                    </div>
+                    <div class="full-span">
+                        <button type="submit" class="btn btn-primary">Submit Request</button>
+                    </div>
+                </form>
+            </div>
+            <div class="section-card">
+                <h2>My Leave Requests</h2>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Type</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if my_leaves %}
+                                {% for req_id, l_name, s_date, e_date, reason, status in my_leaves %}
+                                    <tr>
+                                        <td>#{{ req_id }}</td>
+                                        <td>{{ l_name }}</td>
+                                        <td>{{ s_date }}</td>
+                                        <td>{{ e_date }}</td>
+                                        <td>{{ reason }}</td>
+                                        <td><span class="badge {{ status|lower }}">{{ status }}</span></td>
+                                        <td>
+                                            {% if status == 'Pending' %}
+                                                <form action="/leave/delete" method="POST" onsubmit="return confirm('Cancel and delete this leave request?');">
+                                                    <input type="hidden" name="request_id" value="{{ req_id }}">
+                                                    <button type="submit" class="btn-sm btn-delete">Delete</button>
+                                                </form>
+                                            {% else %}
+                                                <span class="muted">Locked</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="7" class="empty-row">You have not submitted any leave requests yet.</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2>My Warnings</h2>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Issued By</th>
+                                <th>Reason</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if my_warnings %}
+                                {% for w_date, fname, lname, reason in my_warnings %}
+                                    <tr>
+                                        <td>{{ w_date }}</td>
+                                        <td>{{ fname }} {{ lname }}</td>
+                                        <td>{{ reason }}</td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="3" class="empty-row">No warnings on your record.</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% endif %}
+    </main>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("dropdownMenu").classList.toggle("show");
+        }
+        window.onclick = function(e) {
+            if (!e.target.matches('.hamburger-btn')) {
+                document.getElementById("dropdownMenu").classList.remove("show");
+            }
+        }
+    </script>
+</body>
+</html>

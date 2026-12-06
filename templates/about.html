@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clockedin - About</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <img src="{{ url_for('static', filename='misc/logo.jpeg') }}" alt="Clockedin Logo" class="nav-logo">
+            <a href="/home" class="nav-link">Home</a>
+            <a href="/dashboard" class="nav-link">Dashboard</a>
+            <a href="/about" class="nav-link active">About</a>
+        </div>
+        <div class="nav-right">
+            <a href="/logout" class="nav-link">Logout</a>
+        </div>
+    </nav>
+    <main class="container">
+        <div class="welcome-card">
+            <div>
+                <h1>About Clockedin</h1>
+                <p class="today-date">Enterprise Attendance & Leave Management System</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -54,6 +54,21 @@ create table Leave_type (
 	criticality int check (criticality between 1 and 5)
 );
 
+-- Warning entity (not in original ERD, added in this phase)
+create table Warning (
+	warning_id int identity(1, 1) primary key,
+
+	e_id int not null,
+	foreign key (e_id) references Employee(e_id),
+
+	issued_by int not null,
+	foreign key (issued_by) references Employee(e_id),
+
+	reason varchar(500) not null,
+	issued_date date not null default getdate()
+);
+
+
 -- sysadmin entity
 create table sysadmin (
     s_id int primary key,
@@ -103,17 +118,11 @@ VALUES
     -- Youssef (e_id = 5) clocked in today, hasn't clocked out yet
     (5, '2026-12-05', '09:02:00', NULL);
 
--- Leave_request sample data
-INSERT INTO Leave_request (req_id, e_id, l_id, start_date, end_date, reason, status)
-VALUES
-    -- Pending request for Tariq (Manager) to review
-    (1, 3, 2, '2026-12-20', '2026-12-24', 'Family trip for winter break', 'Pending'),
-
-    -- Already approved sick leave
-    (2, 4, 3, '2026-11-18', '2026-11-19', 'Had a high fever and flu', 'Approved'),
-
-    -- Denied emergency request
-    (3, 5, 4, '2026-12-10', '2026-12-12', 'Personal errands', 'Denied');
+insert into Leave_request (request_date, reason, status, leave_start_date, leave_end_date, e_id, l_id)
+values
+	('2026-12-05', 'Family trip for winter break', 'Pending', '2026-12-20', '2026-12-24', 3, 2),
+	('2026-11-15', 'Had a high fever and flu', 'Approved', '2026-11-18', '2026-11-19', 4, 3),
+	('2026-12-01', 'Personal errands', 'Denied', '2026-12-10', '2026-12-12', 5, 4);
 
 -- sysadmin sample data
 INSERT INTO Sysadmin (admin_id, username, password)

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clockedin - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <img src="{{ url_for('static', filename='misc/logo.jpeg') }}" alt="Clockedin Logo" class="nav-logo">
+            <a href="/home" class="nav-link active">Home</a>
+            <a href="/dashboard" class="nav-link">Dashboard</a>
+            <a href="/about" class="nav-link">About</a>
+        </div>
+
+        <div class="nav-right">
+            {% if role != 'sysadmin' %}
+                <a href="/profile" class="user-name">{{ first_name }}</a>
+            {% else %}
+                <span class="user-name">{{ first_name }}</span>
+            {% endif %}
+            <div class="menu-wrapper">
+                <button class="hamburger-btn" onclick="toggleMenu()">&#9776;</button>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    {% if role != 'sysadmin' %}
+                        <a href="/profile">Profile</a>
+                    {% endif %}
+                    <a href="/change-password">Change Password</a>
+                    <a href="/logout" class="logout-item">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% if msg %}
+            <div class="alert success">{{ msg }}</div>
+        {% endif %}
+        {% if error %}
+            <div class="alert error">{{ error }}</div>
+        {% endif %}
+
+        <div class="welcome-card">
+            <div>
+                <h1>Welcome back, {{ first_name }}</h1>
+                <span class="role-tag">{{ role }}</span>
+                <p class="today-date">Today: <strong>{{ today_date }}</strong></p>
+            </div>
+
+            {% if role != 'sysadmin' %}
+                <div class="clock-actions">
+                    {% if not today_att %}
+                        <form action="/clock-in" method="POST">
+                            <button type="submit" class="btn btn-in">Clock In</button>
+                        </form>
+                    {% elif today_att and not today_att[1] %}
+                        <form action="/clock-out" method="POST">
+                            <button type="submit" class="btn btn-out">Clock Out</button>
+                        </form>
+                    {% else %}
+                        <span class="shift-done">Shift Completed for {{ today_date }}</span>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+
+        {% if role == 'sysadmin' %}
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Employees</h3>
+                    <p class="stat-value">{{ total_employees }}</p>
+                    <p class="stat-sub">Active accounts in system</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending Leaves</h3>
+                    <p class="stat-value">{{ pending_leaves }}</p>
+                    <p class="stat-sub">Company-wide requests</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Warnings</h3>
+                    <p class="stat-value">{{ warning_count }}</p>
+                    <p class="stat-sub">Issued across organization</p>
+                </div>
+            </div>
+        {% else %}
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Today's Attendance</h3>
+                    {% if not today_att %}
+                        <p class="stat-value">Not clocked in</p>
+                    {% elif today_att and not today_att[1] %}
+                        <p class="stat-value">In: {{ today_att[0] }}</p>
+                        <p class="stat-sub">Currently on shift</p>
+                    {% else %}
+                        <p class="stat-value">{{ today_att[0] }} - {{ today_att[1] }}</p>
+                        <p class="stat-sub">Checked out</p>
+                    {% endif %}
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending Leave Requests</h3>
+                    <p class="stat-value">{{ pending_leaves }}</p>
+                    <p class="stat-sub">Awaiting manager review</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Warnings</h3>
+                    <p class="stat-value">{{ warning_count }}</p>
+                    <p class="stat-sub">Total recorded warnings</p>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2>My Attendance Records</h2>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if attendance_records %}
+                                {% for adate, cin, cout in attendance_records %}
+                                    <tr>
+                                        <td>{{ adate }}</td>
+                                        <td>{{ cin }}</td>
+                                        <td>{{ cout if cout else '--:--' }}</td>
+                                        <td>
+                                            {% if cout %}
+                                                <span class="badge done">Completed</span>
+                                            {% else %}
+                                                <span class="badge active">Active Shift</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="4" class="empty-row">No attendance records found.</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% endif %}
+    </main>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("dropdownMenu").classList.toggle("show");
+        }
+        window.onclick = function(e) {
+            if (!e.target.matches('.hamburger-btn')) {
+                document.getElementById("dropdownMenu").classList.remove("show");
+            }
+        }
+    </script>
+</body>
+</html>

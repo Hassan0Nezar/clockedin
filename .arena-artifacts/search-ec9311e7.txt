@@ -1,0 +1,65 @@
+backend/auth_routes.py:1: from flask import Blueprint, render_template, request, redirect, session
+backend/auth_routes.py:16: return render_template("login.html", error="ID must be a number.")
+backend/auth_routes.py:29: session["e_id"] = uid
+backend/auth_routes.py:30: session["first_name"] = fname
+backend/auth_routes.py:31: session["role"] = urole
+backend/auth_routes.py:43: session["e_id"] = sid
+backend/auth_routes.py:44: session["first_name"] = sname
+backend/auth_routes.py:45: session["role"] = "sysadmin"
+backend/auth_routes.py:48: return render_template("login.html", error="Invalid ID or password.") # if both checks fail it reloads page and sends an error message
+backend/auth_routes.py:50: return render_template("login.html") # مش عارف القحبنة دي معناها ايه
+backend/auth_routes.py:62: e_id = session.get("e_id")
+backend/auth_routes.py:63: role = session.get("role")
+backend/auth_routes.py:82: return render_template(
+backend/auth_routes.py:84: first_name=session.get("first_name"),
+backend/auth_routes.py:118: return render_template(
+backend/auth_routes.py:120: first_name=session.get("first_name"),
+backend/auth_routes.py:133: if "e_id" not in session or session.get("role") == "sysadmin":
+backend/auth_routes.py:136: e_id = session.get("e_id")
+backend/auth_routes.py:142: session["error"] = "You have already clocked in today."
+backend/auth_routes.py:150: session["msg"] = "Clocked in successfully!"
+backend/auth_routes.py:157: if "e_id" not in session or session.get("role") == "sysadmin":
+backend/auth_routes.py:160: e_id = session.get("e_id")
+backend/auth_routes.py:171: session["error"] = "You have not clocked in today."
+backend/auth_routes.py:175: session["error"] = "You have already clocked out today."
+backend/auth_routes.py:183: session["msg"] = "Clocked out successfully!"
+backend/auth_routes.py:193: return render_template("about.html", first_name=session.get("first_name"), role=session.get("role"))
+backend/auth_routes.py:203: return render_template("change_password.html", error="Password must be at least 4 characters.")
+backend/auth_routes.py:207: if session.get("role") == "sysadmin":
+backend/auth_routes.py:208: cursor.execute("UPDATE sysadmin SET password = ? WHERE s_id = ?", (hashed, session.get("e_id")))
+backend/auth_routes.py:210: cursor.execute("UPDATE Employee SET password = ? WHERE e_id = ?", (hashed, session.get("e_id")))
+backend/auth_routes.py:213: session["msg"] = "Password updated successfully!"
+backend/auth_routes.py:215: return render_template("change_password.html")
+backend/dashboard_routes.py:1: from flask import Blueprint, render_template, request, redirect, session
+backend/dashboard_routes.py:13: e_id = session.get("e_id")
+backend/dashboard_routes.py:14: role = session.get("role")
+backend/dashboard_routes.py:25: return render_template(
+backend/dashboard_routes.py:27: first_name=session.get("first_name"),
+backend/dashboard_routes.py:81: return render_template(
+backend/dashboard_routes.py:83: first_name=session.get("first_name"),
+backend/dashboard_routes.py:97: if "e_id" not in session or session.get("role") == "sysadmin":
+backend/dashboard_routes.py:100: e_id = session.get("e_id")
+backend/dashboard_routes.py:107: session["error"] = "Reason cannot be empty."
+backend/dashboard_routes.py:114: session["error"] = "End date cannot be earlier than start date."
+backend/dashboard_routes.py:126: session["error"] = "Invalid leave type selected."
+backend/dashboard_routes.py:132: session["error"] = f"{l_name} allows a maximum of {l_length} days (you requested {days_requested} days)."
+backend/dashboard_routes.py:142: session["error"] = "You already have an active or pending leave request overlapping those dates."
+backend/dashboard_routes.py:153: session["msg"] = "Leave request submitted successfully!"
+backend/dashboard_routes.py:157: if session.get("role") != "manager":
+backend/dashboard_routes.py:163: session["error"] = "Invalid status."
+backend/dashboard_routes.py:172: session["msg"] = f"Leave request #{request_id} marked as {new_status}."
+backend/dashboard_routes.py:185: (request_id, session.get("e_id"))
+backend/dashboard_routes.py:190: session["msg"] = f"Leave request #{request_id} canceled and deleted."
+backend/dashboard_routes.py:195: if session.get("role") != "hr_officer":
+backend/dashboard_routes.py:202: session["error"] = "Warning reason cannot be empty."
+backend/dashboard_routes.py:209: (target_e_id, session.get("e_id"), reason)
+backend/dashboard_routes.py:214: session["msg"] = f"Warning issued to Employee #{target_e_id}."
+backend/dashboard_routes.py:219: if session.get("role") != "sysadmin":
+backend/dashboard_routes.py:242: session["msg"] = f"Employee #{next_e_id} ({first_name} {last_name}) created!"
+backend/dashboard_routes.py:247: if session.get("role") != "sysadmin":
+backend/dashboard_routes.py:258: session["msg"] = f"Updated Employee #{emp_id} role to {new_role}."
+backend/dashboard_routes.py:263: if session.get("role") != "sysadmin":
+backend/dashboard_routes.py:276: session["msg"] = f"Employee #{emp_id} deleted."
+backend/dashboard_routes.py:281: if "e_id" not in session or session.get("role") == "sysadmin":
+backend/dashboard_routes.py:284: e_id = session.get("e_id")
+backend/dashboard_routes.py:307: return render_template(

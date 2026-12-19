@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clockedin - Profile</title>
+    <script src="{{ url_for('static', filename='theme.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}">
+</head>
+<body>
+    {% include '_nav.html' %}
+
+    <main class="container">
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="avatar">{{ emp[1][0] }}{{ emp[2][0] }}</div>
+                <div>
+                    <h1>{{ emp[1] }} {{ emp[2] }}</h1>
+                    <span class="role-tag">{{ emp[3] }}</span>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label">Employee ID</span>
+                    <span class="value">#{{ emp[0] }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Role</span>
+                    <span class="value capitalize">{{ emp[3] }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Required Daily Hours</span>
+                    <span class="value">{{ emp[4] }} hrs / day</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Direct Manager</span>
+                    <span class="value">{{ manager_name }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Estimated Monthly Salary</span>
+                    <span class="value">${{ salary }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Total Days Logged</span>
+                    <span class="value">{{ total_days }} days</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Email</span>
+                    <span class="value">{{ email or 'Not set' }}</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

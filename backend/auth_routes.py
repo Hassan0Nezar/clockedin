@@ -9,30 +9,34 @@ auth_bp = Blueprint("auth", __name__)
 @auth_bp.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
-        user_id = request.form.get("e_id", "").strip()
+        user_id = request.form.get("e_id", "").strip() # these 2 lines fetch the user input into user_id and password variables
         password = request.form.get("password", "")
 
-        if not user_id.isdigit():
+        if not user_id.isdigit(): # checks if input is a number and not characters
             return render_template("login.html", error="ID must be a number.")
 
-        conn = get_db()
-        cursor = conn.cursor()
+        conn = get_db() # uses function to fetch the SQL server process and connects to it
+        cursor = conn.cursor() # creates a cursors (the way flask writes to databases) and uses conn to connect to our database
 
-        cursor.execute("SELECT e_id, first_name, role, password FROM Employee WHERE e_id = ?", (user_id,))
-        user = cursor.fetchone()
-        if user:
-            uid, fname, urole, db_pass = user
-            if check_password_hash(db_pass, password):
-                conn.close()
-                session["e_id"] = uid
+        cursor.execute("SELECT e_id, first_name, role, password FROM Employee WHERE e_id = ?", (user_id,)) # sends query to database
+        user = cursor.fetchone() # fetches the valid record and places it inside user variable, if not valid it puts None inside it
+        if user: # checks if it returned None or data
+            uid, fname, urole, db_pass = user # parses db returned tuple
+            if check_password_hash(db_pass, password): # checks if password matches the hash
+                conn.close() # closes connection with db
+
+                # writes some user data to session so it can remember user because https is statless
+                session["e_id"] = uid 
                 session["first_name"] = fname
                 session["role"] = urole
-                return redirect("/home")
+                return redirect("/home") # redirects user to home page (code 302)
 
+        # runs sysadmin check lineary right after employee check assuming it doesnt work
         cursor.execute("SELECT s_id, name, password FROM sysadmin WHERE s_id = ?", (user_id,))
         admin = cursor.fetchone()
         conn.close()
 
+        #same shit as above
         if admin:
             sid, sname, spass = admin
             if check_password_hash(spass, password):
@@ -41,29 +45,30 @@ def login():
                 session["role"] = "sysadmin"
                 return redirect("/home")
 
-        return render_template("login.html", error="Invalid ID or password.")
+        return render_template("login.html", error="Invalid ID or password.") # if both checks fail it reloads page and sends an error message
 
-    return render_template("login.html")
+    return render_template("login.html") # مش عارف القحبنة دي معناها ايه
 
-@auth_bp.route("/logout")
+@auth_bp.route("/logout") # حاجة بنت مرا قبل الدالة عشان تروح لصفحة تانية
 def logout():
     session.clear()
     return redirect("/login")
 
 @auth_bp.route("/home")
 def home():
-    if "e_id" not in session:
+    if "e_id" not in session: # if session ends return to login page
         return redirect("/login")
 
     e_id = session.get("e_id")
     role = session.get("role")
-    msg = session.pop("msg", None)
-    error = session.pop("error", None)
-    today_date = datetime.now().strftime("%A, %B %d, %Y")
+    msg = session.pop("msg", None) # incase u do an action that requires showing message on screen. the handler takes it from session, deletes it and then dispalys it
+    error = session.pop("error", None) # same ass message
+    today_date = datetime.now().strftime("%A, %B %d, %Y") # uses builtin function to get the machines current date
 
     conn = get_db()
     cursor = conn.cursor()
 
+    #retrieves statistical data to display on sysadmin home page
     if role == "sysadmin":
         cursor.execute("SELECT COUNT(*) FROM Employee")
         (total_employees,) = cursor.fetchone()
@@ -73,6 +78,7 @@ def home():
         (warning_count,) = cursor.fetchone()
         conn.close()
 
+        # loads the actual home html page and puts all this data inside it
         return render_template(
             "home.html",
             first_name=session.get("first_name"),

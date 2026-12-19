@@ -1,0 +1,93 @@
+{
+ "id": "20261219-160009-01a28e9a",
+ "lane": "a",
+ "chat_id": "68485da9-2d7c-451d-a9b4-c4ee036ec272",
+ "created": 1797688810,
+ "entries": [
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\db_update_2.sql",
+   "existed": false,
+   "store": null
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\notes.sql",
+   "existed": true,
+   "store": "f1",
+   "size": 5120
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\backend\\extras.py",
+   "existed": false,
+   "store": null
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\backend\\app.py",
+   "existed": true,
+   "store": "f3",
+   "size": 340
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\backend\\dashboard_routes.py",
+   "existed": true,
+   "store": "f4",
+   "size": 13059
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\templates\\dashboard.html",
+   "existed": true,
+   "store": "f5",
+   "size": 18218
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\static\\dashboard.css",
+   "existed": true,
+   "store": "f6",
+   "size": 1096
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\templates\\notifications.html",
+   "existed": false,
+   "store": null
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\templates\\reports.html",
+   "existed": false,
+   "store": null
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\static\\reports.css",
+   "existed": false,
+   "store": null
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\static\\app.js",
+   "existed": true,
+   "store": "f10",
+   "size": 773
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\static\\base.css",
+   "existed": true,
+   "store": "f11",
+   "size": 9662
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\templates\\_nav.html",
+   "existed": true,
+   "store": "f12",
+   "size": 1917
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\templates\\home.html",
+   "existed": true,
+   "store": "f13",
+   "size": 5832
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\MEMORY.md",
+   "existed": true,
+   "store": "f14",
+   "size": 1423
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+templates/profile.html:1: <!DOCTYPE html>
+templates/profile.html:2: <html lang="en">
+templates/profile.html:3: <head>
+templates/profile.html:4: <meta charset="UTF-8">
+templates/profile.html:5: <meta name="viewport" content="width=device-width, initial-scale=1.0">
+templates/profile.html:6: <title>Clockedin - Profile</title>
+templates/profile.html:7: <script src="{{ url_for('static', filename='theme.js') }}"></script>
+templates/profile.html:8: <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+templates/profile.html:9: <link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}">
+templates/profile.html:10: </head>
+templates/profile.html:11: <body>
+templates/profile.html:12: {% include '_nav.html' %}
+templates/profile.html:13: 
+templates/profile.html:14: <main class="container">
+templates/profile.html:15: <div class="profile-card">
+templates/profile.html:16: <div class="profile-header">
+templates/profile.html:17: <div class="avatar">{{ emp[1][0] }}{{ emp[2][0] }}</div>
+templates/profile.html:18: <div>
+templates/profile.html:19: <h1>{{ emp[1] }} {{ emp[2] }}</h1>
+templates/profile.html:20: <span class="role-tag">{{ emp[3] }}</span>
+templates/profile.html:21: </div>
+templates/profile.html:22: </div>
+templates/profile.html:23: 
+templates/profile.html:24: <div class="info-grid">
+templates/profile.html:25: <div class="info-item">
+templates/profile.html:26: <span class="label">Employee ID</span>
+templates/profile.html:27: <span class="value">#{{ emp[0] }}</span>
+templates/profile.html:28: </div>
+templates/profile.html:29: <div class="info-item">
+templates/profile.html:30: <span class="label">Role</span>
+templates/profile.html:31: <span class="value capitalize">{{ emp[3] }}</span>
+templates/profile.html:32: </div>
+templates/profile.html:33: <div class="info-item">
+templates/profile.html:34: <span class="label">Required Daily Hours</span>
+templates/profile.html:35: <span class="value">{{ emp[4] }} hrs / day</span>
+templates/profile.html:36: </div>
+templates/profile.html:37: <div class="info-item">
+templates/profile.html:38: <span class="label">Direct Manager</span>
+templates/profile.html:39: <span class="value">{{ manager_name }}</span>
+templates/profile.html:40: </div>
+templates/profile.html:41: <div class="info-item">
+templates/profile.html:42: <span class="label">Estimated Monthly Salary</span>
+templates/profile.html:43: <span class="value">${{ salary }}</span>
+templates/profile.html:44: </div>
+templates/profile.html:45: <div class="info-item">
+templates/profile.html:46: <span class="label">Total Days Logged</span>
+templates/profile.html:47: <span class="value">{{ total_days }} days</span>
+templates/profile.html:48: </div>
+templates/profile.html:49: <div class="info-item">
+templates/profile.html:50: <span class="label">Email</span>
+templates/profile.html:51: <span class="value">{{ email or 'Not set' }}</span>
+templates/profile.html:52: </div>
+templates/profile.html:53: </div>
+templates/profile.html:54: </div>
+templates/profile.html:55: </main>
+templates/profile.html:56: 
+templates/profile.html:57: <script src="{{ url_for('static', filename='app.js') }}"></script>
+templates/profile.html:58: </body>
+templates/profile.html:59: </html>

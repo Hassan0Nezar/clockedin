@@ -1,0 +1,22 @@
+// open or close the dropdown menu
+const menuBtn = document.getElementById("menuBtn");
+const menu = document.getElementById("dropdownMenu");
+
+menuBtn.addEventListener("click", function (e) {
+    e.stopPropagation(); // so the click below doesn't close it straight away
+    menu.classList.toggle("show");
+});
+
+// clicking anywhere else closes it
+document.addEventListener("click", function () {
+    menu.classList.remove("show");
+});
+
+// dark mode button: flip the theme and remember it
+const themeBtn = document.getElementById("themeBtn");
+
+themeBtn.addEventListener("click", function () {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("theme", next);
+});

@@ -1,0 +1,42 @@
+{
+ "id": "20261219-163554-01a28ebb",
+ "lane": "a",
+ "chat_id": "68485da9-2d7c-451d-a9b4-c4ee036ec272",
+ "created": 1797690954,
+ "entries": [
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\backend\\app.py",
+   "existed": true,
+   "store": "f0",
+   "size": 391
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\backend\\serve.py",
+   "existed": false,
+   "store": null
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\requirements.txt",
+   "existed": true,
+   "store": "f2",
+   "size": 264
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\.gitignore",
+   "existed": true,
+   "store": "f3",
+   "size": 29
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\admin_update.sql",
+   "existed": false,
+   "store": null
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\README.md",
+   "existed": true,
+   "store": "f5",
+   "size": 4985
+  }
+ ]
+}

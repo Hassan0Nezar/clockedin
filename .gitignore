@@ -1,1 +1,4 @@
 venv/
+backend/mail_config.py
+backend/secret.key
+__pycache__/

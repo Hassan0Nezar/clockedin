@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clockedin - Reports</title>
+    <script src="{{ url_for('static', filename='theme.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='reports.css') }}">
+</head>
+<body>
+    {% include '_nav.html' %}
+
+    {# draws one bar per row, rows are (label, value, percent) #}
+    {% macro bar_list(rows, unit) %}
+        {% for label, value, pct in rows %}
+            <div class="bar-row">
+                <span class="bar-label">{{ label }}</span>
+                <div class="bar-track"><div class="bar-fill" style="width: {{ pct }}%"></div></div>
+                <span class="bar-value">{{ value }} {{ unit }}</span>
+            </div>
+        {% else %}
+            <p class="muted">No data yet.</p>
+        {% endfor %}
+    {% endmacro %}
+
+    <main class="container">
+        <p class="card-note">Showing numbers for {{ scope }}.</p>
+
+        <div class="section-card">
+            <h2>Late Check-ins</h2>
+            <p class="card-note">A check-in after {{ late_after }} counts as late.</p>
+            {{ bar_list(late, 'late') }}
+        </div>
+
+        <div class="section-card">
+            <h2>Leave Days per Month</h2>
+            <p class="card-note">Approved and pending requests, counted in the month they start.</p>
+            {{ bar_list(leave, 'days') }}
+        </div>
+
+        <div class="section-card">
+            <h2>Warnings per Employee</h2>
+            {{ bar_list(warnings, 'warnings') }}
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+backend/dashboard_routes.py:5: from emailer import send_email
+backend/dashboard_routes.py:10: @dash_bp.route("/dashboard")
+backend/dashboard_routes.py:97: @dash_bp.route("/leave/create", methods=["POST"])
+backend/dashboard_routes.py:158: @dash_bp.route("/leave/update", methods=["POST"])
+backend/dashboard_routes.py:178: @dash_bp.route("/leave/delete", methods=["POST"])
+backend/dashboard_routes.py:196: @dash_bp.route("/hr/issue-warning", methods=["POST"])
+backend/dashboard_routes.py:219: # optional email copy of the warning
+backend/dashboard_routes.py:220: if request.form.get("send_email"):
+backend/dashboard_routes.py:221: email, name = get_contact(target_e_id)
+backend/dashboard_routes.py:222: if not email:
+backend/dashboard_routes.py:223: session["error"] = "Warning saved, but this employee has no email on file."
+backend/dashboard_routes.py:226: ok, info = send_email(email, "Clockedin: attendance warning", body)
+backend/dashboard_routes.py:230: session["error"] = f"Warning saved, but the email failed: {info}"
+backend/dashboard_routes.py:234: @dash_bp.route("/hr/report/download", methods=["POST"])
+backend/dashboard_routes.py:246: text, email = report
+backend/dashboard_routes.py:253: @dash_bp.route("/hr/report/email", methods=["POST"])
+backend/dashboard_routes.py:254: def email_report():
+backend/dashboard_routes.py:264: text, email = report
+backend/dashboard_routes.py:265: if not email:
+backend/dashboard_routes.py:266: session["error"] = "This employee has no email on file."
+backend/dashboard_routes.py:269: ok, info = send_email(email, "Clockedin: your attendance summary", text)
+backend/dashboard_routes.py:271: session["msg"] = f"Summary emailed to {email}."
+backend/dashboard_routes.py:276: @dash_bp.route("/admin/create-employee", methods=["POST"])
+backend/dashboard_routes.py:287: email = request.form.get("email", "").strip() or None
+backend/dashboard_routes.py:289: # very basic email check
+backend/dashboard_routes.py:290: if email and "@" not in email:
+backend/dashboard_routes.py:291: session["error"] = "That email doesn't look valid."
+backend/dashboard_routes.py:300: "INSERT INTO Employee (e_id, first_name, last_name, role, daily_hours, password, manager_id, email) "
+backend/dashboard_routes.py:302: (next_e_id, first_name, last_name, role, daily_hours, password_hash, manager_id, email)
+backend/dashboard_routes.py:310: @dash_bp.route("/admin/update-role", methods=["POST"])
+backend/dashboard_routes.py:326: @dash_bp.route("/admin/delete-employee", methods=["POST"])
+backend/dashboard_routes.py:344: @dash_bp.route("/profile")
+backend/dashboard_routes.py:353: # the template uses emp[0..4], the manager name and email come after
+backend/dashboard_routes.py:356: "m.first_name, m.last_name, e.email "
+backend/dashboard_routes.py:367: emp_id, fname, lname, erole, dhours, m_fname, m_lname, email = emp
+backend/dashboard_routes.py:379: email=email

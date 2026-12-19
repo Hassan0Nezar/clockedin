@@ -1,0 +1,32 @@
+{
+ "id": "20261219-162703-01a28eb2",
+ "lane": "a",
+ "chat_id": "68485da9-2d7c-451d-a9b4-c4ee036ec272",
+ "created": 1797690531,
+ "entries": [
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\backend\\dashboard_routes.py",
+   "existed": true,
+   "store": "f0",
+   "size": 16519
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\backend\\report.py",
+   "existed": true,
+   "store": "f1",
+   "size": 4272
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\templates\\profile.html",
+   "existed": true,
+   "store": "f2",
+   "size": 2336
+  },
+  {
+   "abs": "C:\\Users\\hassan\\OneDrive\\Desktop\\CLOCKEDIN\\templates\\dashboard.html",
+   "existed": true,
+   "store": "f3",
+   "size": 26768
+  }
+ ]
+}

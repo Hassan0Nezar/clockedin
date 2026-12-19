@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clockedin - About</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+</head>
+<body>
+    {% include '_nav.html' %}
+
+    <main class="container">
+        <div class="section-card prose">
+            <h2>About Clockedin</h2>
+            <p>Clockedin is an attendance and leave management system. Employees clock in and out, request leave and see their own records.</p>
+
+            <p>What each role can do:</p>
+            <ul>
+                <li><strong>Employee:</strong> clock in/out, submit leave requests, view attendance and warnings.</li>
+                <li><strong>Manager:</strong> everything above, plus approve or deny team leave requests.</li>
+                <li><strong>HR officer:</strong> everything above, plus issue warnings.</li>
+                <li><strong>Sysadmin:</strong> create employees, change roles and delete accounts.</li>
+            </ul>
+
+            <p>Built with Flask (Python), Jinja2 templates and Microsoft SQL Server.</p>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

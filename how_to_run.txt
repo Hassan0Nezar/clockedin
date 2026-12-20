@@ -1,0 +1,9 @@
+.\venv\Scripts\activate
+pip install waitress --> the actual server process 
+
+ipconfig --> to get the machine ip address
+
+python backend/serve.py --> to start the server process
+
+netsh advfirewall firewall add rule name="Clockedin" dir=in action=allow protocol=TCP localport=5000
+--> used in powershell as adminstrator to tell firewall to open port 5000

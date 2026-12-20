@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clockedin - Notifications</title>
+    <script src="{{ url_for('static', filename='theme.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+</head>
+<body>
+    {% include '_nav.html' %}
+
+    <main class="container">
+        <div class="section-card">
+            <h2>Notifications</h2>
+            {# unread ones are highlighted, they are marked as read once this page loads #}
+            {% for message, when, is_read in notes %}
+                <div class="notice {{ '' if is_read else 'unread' }}">
+                    <span>{{ message }}</span>
+                    <span class="muted">{{ when }}</span>
+                </div>
+            {% else %}
+                <p class="muted">Nothing yet. Leave decisions, warnings and clock-out fixes show up here.</p>
+            {% endfor %}
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

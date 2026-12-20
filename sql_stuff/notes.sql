@@ -135,6 +135,6 @@ values
 -- db_update_2.sql (leave notes, days per year, Notification, Audit_log, Correction_request)
 
 -- sysadmin sample data
-INSERT INTO Sysadmin (admin_id, username, password)
+INSERT INTO Sysadmin (s_id, name, password)
 VALUES
     (1, 'admin', 'scrypt:32768:8:1$U41tsvP925xMiunL$776a10c0d0623c53644c1dc05c79a51b257487a6e9f54122a23f85102e750f0433986c70fd9a634f1571da1114ac375773344f9868635a012929369b29deb8ec');
